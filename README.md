@@ -1,36 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Supabase Auth Hackathon Starter
+
+A minimal Next.js starter project for implementing authentication with Supabase Auth.
+
+This repository is designed for a 1-hour workshop where students will implement authentication features step-by-step in order to make a **simplified login system**. The codebase is intentionally minimal to allow for hands-on learning and customization.
+
+---
+
+## If this helped you during the workshop, please consider starring the repo!
+
+---
+
+## Tech Stack
+
+- Next.js (App Router)
+- TypeScript
+- Tailwind CSS
+- Supabase Auth
+
+---
 
 ## Getting Started
 
-First, run the development server:
+### 1. Clone the template
+
+1. Click on the "Use this template" button at the top of the repository page
+2. Create a new repository using this template
+3. Clone your new repository to your local machine
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Create your environment file
+
+Make your own `.env` file in the root of the project using the `.env.example` file as a template:
+
+## Create a Supabase Project
+
+We will use Supabase Auth for authentication, so you need to create a Supabase project and get your API keys.
+
+1. Go to <https://supabase.com>
+2. Create a new project
+3. Go to **Settings → API**
+4. Copy:
+   - Project URL
+   - anon public key
+5. Paste them into `.env`
+
+Make sure **Email authentication is enabled** under:
+
+Authentication → Providers → Email
+
+---
+
+## Run the Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## License
 
-To learn more about Next.js, take a look at the following resources:
+MIT License
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Acknowledgements
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Supabase Documentation](https://supabase.com/docs)
+- [Next.js Documentation](https://nextjs.org/docs)
