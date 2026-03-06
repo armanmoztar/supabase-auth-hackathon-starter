@@ -10,23 +10,31 @@ export default function Home() {
   const router = useRouter();
 
   useEffect(() => {
-    // Step 1: Get the current session from Supabase
-    // Step 2: If there IS a session, store the user in state
-
+    const getSession = async () => {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (session) setUser(session.user);
+    };
+    getSession();
   }, []);
 
   const handleLogout = async () => {
-    // Step 1: Call supabase.auth.signOut()
-    // Step 2: Redirect to /login
-
+    await supabase.auth.signOut();
+    router.push("/login");
   };
 
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-bold">Home</h1>
-
-      {/* Step 1: If user is logged in, show their email and a logout button */}
-      {/* Step 2: If user is NOT logged in, show a link/button to /login */}
+      {user ? (
+        <>
+          <p>Logged in as: {user.email}</p>
+          <button onClick={handleLogout} className="bg-white text-black px-4 py-2 rounded">
+            Logout
+          </button>
+        </>
+      ) : (
+        <a href="/login" className="underline">Go to Login</a>
+      )}
     </div>
   );
 }

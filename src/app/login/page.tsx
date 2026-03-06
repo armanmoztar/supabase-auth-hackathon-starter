@@ -8,10 +8,16 @@ export default function Login() {
   const [message, setMessage] = useState("");
 
   const handleLogin = async () => {
-    // Step 1: Call supabase.auth.signInWithOtp(...)
-    // Step 2: Pass the email state
-    // Step 3: Add redirect to /dashboard
-    // Step 4: Handle errors with setMessage
+    const { error } = await supabase.auth.signInWithOtp({
+      email,
+      options: { emailRedirectTo: "http://localhost:3000/dashboard" },
+    });
+
+    if (error) {
+      setMessage(error.message);
+    } else {
+      setMessage("Check your email for a login link!");
+    }
   };
 
   return (

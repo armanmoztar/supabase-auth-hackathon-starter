@@ -10,10 +10,17 @@ export default function Dashboard() {
   const router = useRouter();
 
   useEffect(() => {
-    // Step 1: Get the current session from Supabase
-    // Step 2: If there is NO session, redirect to /login
-    // Step 3: If there IS a session, store the user in state
+    const getSession = async () => {
+      const { data: { session } } = await supabase.auth.getSession();
 
+      if (!session) {
+        router.push("/login");
+      } else {
+        setUser(session.user);
+      }
+    };
+
+    getSession();
   }, [router]);
 
   if (!user) return <p>Loading...</p>;
