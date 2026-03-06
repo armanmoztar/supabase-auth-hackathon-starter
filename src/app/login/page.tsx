@@ -34,6 +34,7 @@ export default function Login() {
       </button>
 
       {message && <p>{message}</p>}
+      <p className="text-sm text-zinc-400">⚠️ Don&apos;t spam the button — Supabase has email rate limits!</p>
     </div>
   );
 }
